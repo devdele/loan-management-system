@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Authentication Section -->
+      <div id="auth-section">
+        <div class="header">
+          <h1>Loan Management System</h1>
+          <p>Secure and efficient loan management solution</p>
+        </div>
+
+        <div class="auth-container">
+          <!-- Login Form -->
+          <div id="login-form">
+            <h2
+              style="text-align: center; margin-bottom: 1.5rem; color: #2d7d32"
+            >
+              Login
+            </h2>
+            <div id="login-error" class="error hidden"></div>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required />
+              </div>
+              <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="toggle-link">
+              <p>
+                Don't have an account?
+                <a href="#" id="showSignup">Sign up here</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Signup Form -->
+          <div id="signup-form" class="hidden">
+            <h2
+              style="text-align: center; margin-bottom: 1.5rem; color: #2d7d32"
+            >
+              Sign Up
+            </h2>
+            <div id="signup-error" class="error hidden"></div>
+            <form id="signupForm">
+              <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" required />
+              </div>
+              <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" required />
+              </div>
+              <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <div class="form-group">
+                <label for="signupRole">Role</label>
+                <select id="signupRole" required>
+                  <option value="">Select Role</option>
+                  <option value="borrower">Borrower</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <div class="form-group" id="adminCodeGroup" style="display: none">
+                <label for="adminCode">Admin Secret Code</label>
+                <input
+                  type="password"
+                  id="adminCode"
+                  placeholder="Enter admin secret code"
+                />
+                <small style="color: #4caf50; font-size: 0.9rem"
+                  >Required for admin registration</small
+                >
+              </div>
+              <button type="submit" class="btn">Sign Up</button>
+            </form>
+            <div class="toggle-link">
+              <p>
+                Already have an account?
+                <a href="#" id="showLogin">Login here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="dashboard-section" class="dashboard">
+        <div class="navbar">
+          <h2 style="color: #2d7d32; margin: 0">Dashboard</h2>
+          <div class="nav-links">
+            <button class="nav-link active" data-section="overview">
+              Overview
+            </button>
+            <button class="nav-link" data-section="loans" id="loansNavBtn">
+              Loans
+            </button>
+            <button
+              class="nav-link"
+              data-section="apply"
+              id="applyNavBtn"
+              style="display: none"
+            >
+              Apply
+            </button>
+            <button
+              class="nav-link"
+              data-section="users"
+              id="usersNavBtn"
+              style="display: none"
+            >
+              Users
+            </button>
+          </div>
+          <div class="user-info">
+            <span id="userRole"></span>
+            <button class="btn btn-small btn-secondary" id="logoutBtn">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview-section" class="section active">
+          <div class="stats-grid" id="statsGrid">
+            <!-- Stats will be populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Loans Section -->
+        <div id="loans-section" class="section">
+          <div class="dashboard-header">
+            <h3>Loan Applications</h3>
+            <div id="loanFilters" style="display: none">
+              <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div id="loansContainer" class="loan-grid">
+            <!-- Loans will be populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Apply Section (Borrowers only) -->
+        <div id="apply-section" class="section">
+          <div class="dashboard-header">
+            <h3>Apply for Loan</h3>
+          </div>
+          <div style="max-width: 600px; margin: 0 auto">
+            <div id="apply-success" class="success hidden"></div>
+            <div id="apply-error" class="error hidden"></div>
+            <form id="loanApplicationForm">
+              <div class="form-group">
+                <label for="loanAmount">Loan Amount ($)</label>
+                <input
+                  type="number"
+                  id="loanAmount"
+                  required
+                  min="1000"
+                  max="100000"
+                  step="100"
+                />
+              </div>
+              <div class="form-group">
+                <label for="loanPurpose">Purpose</label>
+                <select id="loanPurpose" required>
+                  <option value="">Select Purpose</option>
+                  <option value="business">Business</option>
+                  <option value="personal">Personal</option>
+                  <option value="education">Education</option>
+                  <option value="home">Home</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="loanDuration">Duration (months)</label>
+                <select id="loanDuration" required>
+                  <option value="">Select Duration</option>
+                  <option value="12">12 months</option>
+                  <option value="24">24 months</option>
+                  <option value="36">36 months</option>
+                  <option value="48">48 months</option>
+                  <option value="60">60 months</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="loanDescription">Description (Optional)</label>
+                <textarea
+                  id="loanDescription"
+                  rows="4"
+                  placeholder="Provide additional details about your loan request..."
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="monthlyIncome">Monthly Income ($)</label>
+                <input
+                  type="number"
+                  id="monthlyIncome"
+                  required
+                  min="1000"
+                  step="100"
+                />
+              </div>
+              <button type="submit" class="btn">Submit Application</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Users Section (Admin only) -->
+        <div id="users-section" class="section">
+          <div class="dashboard-header">
+            <h3>All Users</h3>
+          </div>
+          <div id="usersContainer">
+            <!-- Users will be populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Repayment Modal -->
+      <div id="repaymentModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Log Repayment</h3>
+            <button class="close-modal" onclick="closeRepaymentModal()">
+              &times;
+            </button>
+          </div>
+          <div id="repayment-error" class="error hidden"></div>
+          <form id="repaymentForm">
+            <div class="form-group">
+              <label for="repaymentAmount">Repayment Amount ($)</label>
+              <input
+                type="number"
+                id="repaymentAmount"
+                required
+                min="1"
+                step="0.01"
+              />
+            </div>
+            <div class="form-group">
+              <label for="repaymentDate">Payment Date</label>
+              <input type="date" id="repaymentDate" required />
+            </div>
+            <div class="form-group">
+              <label for="repaymentNotes">Notes (Optional)</label>
+              <textarea
+                id="repaymentNotes"
+                rows="3"
+                placeholder="Payment method, transaction ID, etc."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn">Log Payment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.22.0/firebase-app-compat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.22.0/firebase-auth-compat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.22.0/firebase-firestore-compat.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
